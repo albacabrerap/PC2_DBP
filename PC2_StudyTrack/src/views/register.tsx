@@ -7,19 +7,20 @@ interface registerProps{
 }
 
 export const Register:React.FC<registerProps>=({onSwitchView})=>{
-    const {register}=useAuth(); //falta esto
+    const {register}=useAuth();
     const [email,setEmail]=useState('');
     const [password, setPassword]=useState('');
     const [username, setUsername]=useState('');
     const [fullname, setFullname]=useState('');
     const [error, setError]=useState('');
+
     const handleSubmit=async (e:React.FormEvent)=>{
         e.preventDefault();
         try{
             const data=await apiService.register({email,password,username,fullname});
-            register(data);
+            register(data.token);
         } catch (err:any) {
-            setError(err.message || "Error al registrar cuenta");
+            setError(err.message || "Error al registro");
         }
 
     };
@@ -28,7 +29,7 @@ export const Register:React.FC<registerProps>=({onSwitchView})=>{
             <h2 className="text-3xl font-bold mb-6 text-center text-red-500">
                 StudyTrack
             </h2>
-            <p className="text-zinc-400 text-sm mb-4 text-center"> Registrate </p>
+            <p className="text-zinc-400 text-sm mb-4 text-center"> registro</p>
             {error && <div className="bg-red-500/10 text-red-500 p-3 rounded mb-4 text-sm">{error}</div>}
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
@@ -57,7 +58,7 @@ export const Register:React.FC<registerProps>=({onSwitchView})=>{
                 </div>
             </form>
             <button type="submit" className="w-full bg-green-400 hover:bg-green-200 text-black font-medium p-2.5 rounded transition">
-                Registrarte
+                Registro
             </button>
             <p className="text-zinc-400 text-sm mb-4 text-center"> Tienes cuenta?
             <button onClick={onSwitchView} className="hoover:underline">Login </button>

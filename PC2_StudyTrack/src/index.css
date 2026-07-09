@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 body{
-  background-color: #afafaf;
-  color:beige;
+  background-color: #afa;
+  color:black;
   font-family: "Comic Sans MS", "Comic Sans", cursive;
 }

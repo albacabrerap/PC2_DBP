@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { Dashboard } from "./views/Dashboard";
 import { Login } from "./views/login";
+import { Register } from "./views/register";
 
 const MainLayout:React.FC=()=>{
   const{isAuthenticated}=useAuth();
@@ -29,10 +30,18 @@ const MainLayout:React.FC=()=>{
         </button>
       )}
       </div>
+      <div>
+      {currentView!=='register'&&(
+        <button onClick={()=>setCurrentView('register')}>
+          Registro
+        </button>
+      )}
+      </div>
     </div>
     <main className="pt-4">
       {currentView==='explore'&&<Dashboard/>}
       {currentView==='login'&&<Login onSwitchView={()=>setCurrentView('register')}/>}
+      {currentView==='register'&&<Register onSwitchView={()=>setCurrentView('login')}/>}
     </main>
     </div>
 
