@@ -16,7 +16,7 @@ export const Login:React.FC<loginProps>=({onSwitchView})=>{
         e.preventDefault();
         try{
             const data=await apiService.login({email,password,username});
-            login(data:token);
+            login(data.token);
         } catch (err:any) {
             setError(err.message || "Error al iniciar sesion");
         }
